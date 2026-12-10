@@ -132,7 +132,7 @@ public class LANLock implements ModInitializer {
             }
         }
         newWhitelist.removeIf(p -> {
-            return (useUuid || !offlineNames.contains(p.name)) && names.contains(p.name);
+            return (useUuid || !offlineNames.contains(p.name)) && names.contains(p.name.toLowerCase());
         });
 
         CONFIG = new Config(enabled, useUuid, sendNotification, newWhitelist.stream().sorted().toList());
